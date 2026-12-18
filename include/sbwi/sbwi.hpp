@@ -10,12 +10,12 @@
 
 namespace sbwi {
 
-    enum class format : std::uint8_t {
-    none = STBI_default,
-    gray = STBI_grey,
+enum class format : std::uint8_t {
+    none       = STBI_default,
+    gray       = STBI_grey,
     gray_alpha = STBI_grey_alpha,
-    rgb = STBI_rgb,
-    rgb_alpha = STBI_rgb_alpha
+    rgb        = STBI_rgb,
+    rgb_alpha  = STBI_rgb_alpha
 };
 
 class image final {
