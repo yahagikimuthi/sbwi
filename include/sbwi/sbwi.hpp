@@ -45,12 +45,12 @@ class image final {
     std::uint32_t                         channels_;
 };
 
-[[nodiscard]] inline auto create_image(const std::filesystem::path& path
-) noexcept -> std::optional<image> {
+[[nodiscard]] inline auto create_image(const std::filesystem::path& path, const format fmt) noexcept
+    -> std::optional<image> {
     auto  width    = 0;
     auto  height   = 0;
     auto  channels = 0;
-    auto* data     = stbi_load(path.c_str(), &width, &height, &channels, STBI_rgb_alpha);
+    auto* data     = stbi_load(path.c_str(), &width, &height, &channels, static_cast<int>(fmt));
 
     if (data == nullptr) return std::nullopt;
 
