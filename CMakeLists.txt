@@ -11,7 +11,7 @@ add_library(sbwi INTERFACE)
 add_library(sbwi::sbwi ALIAS sbwi)
 
 target_include_directories(sbwi INTERFACE
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
 if(PROJECT_IS_TOP_LEVEL)
@@ -42,7 +42,7 @@ if(PROJECT_IS_TOP_LEVEL)
         $<$<CONFIG:Debug>:-fsanitize=address,undefined,float-divide-by-zero,float-cast-overflow>
         $<$<CONFIG:Debug>:-fno-omit-frame-pointer>
     )
-        target_link_options(project_warnings INTERFACE
+    target_link_options(project_warnings INTERFACE
         -fcontracts
         $<$<CONFIG:Debug>:-fsanitize=address,undefined,float-divide-by-zero,float-cast-overflow>
     )
