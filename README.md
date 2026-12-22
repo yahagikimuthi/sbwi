@@ -7,5 +7,5 @@ stbライブラリの一つのモジュールであるstb_imageをラップす�
 
 ## License
 
-本ライブラリのソースコードはMIT Licenseです。ディレクトリ直下LICENSEファイルにライセンスの全文が存在します。
+本ライブラリのソースコードはGNU General Public Licenseです。ディレクトリ直下LICENSEファイルにライセンスの全文が存在します。
 stb_imageのライセンスはパブリックドメインを採用しています。
