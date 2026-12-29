@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.30)
 
 project(sbwi
-    LANGUAGES CXX
-    VERSION 1.1.2
+    LANGUAGES C CXX
+    VERSION 1.2.2
 )
 
 set(CMAKE_CXX_STANDARD 26)
@@ -10,16 +10,17 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF) # GNU拡張を無効化（標準準拠）
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_library(sbwi INTERFACE)
-add_library(sbwi::sbwi ALIAS sbwi)
+add_library(sbwi STATIC src/stb_image.c)
 
-target_include_directories(sbwi INTERFACE
+target_include_directories(sbwi PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
+add_library(sbwi::sbwi ALIAS sbwi)
+
 if(PROJECT_IS_TOP_LEVEL)
-    add_library(project_warnings INTERFACE)
-    target_compile_options(project_warnings INTERFACE
+    add_executable(main.exe)
+    target_compile_options(main.exe PRIVATE
         -Wall
         -Werror
         -Wextra
@@ -45,18 +46,16 @@ if(PROJECT_IS_TOP_LEVEL)
         $<$<CONFIG:Debug>:-fsanitize=address,undefined,float-divide-by-zero,float-cast-overflow>
         $<$<CONFIG:Debug>:-fno-omit-frame-pointer>
     )
-    target_link_options(project_warnings INTERFACE
+    target_link_options(main.exe PRIVATE
         -fcontracts
         $<$<CONFIG:Debug>:-fsanitize=address,undefined,float-divide-by-zero,float-cast-overflow>
     )
 
     file(GLOB_RECURSE MAIN_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
 
-    add_executable(main.exe)
     target_sources(main.exe PRIVATE ${MAIN_SOURCES})
     target_link_libraries(main.exe PRIVATE
         sbwi
-        project_warnings
     )
     target_include_directories(main.exe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 endif()
