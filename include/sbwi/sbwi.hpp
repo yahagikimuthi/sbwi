@@ -22,6 +22,10 @@
 #include <sbwi/stb_image.h>
 
 namespace sbwi {
+/**
+ * @brief format of image
+ *
+ */
 enum class format : std::uint8_t {
     none       = STBI_default,
     gray       = STBI_grey,
@@ -30,47 +34,78 @@ enum class format : std::uint8_t {
     rgb_alpha  = STBI_rgb_alpha
 };
 
+/**
+ * @brief image class
+ *
+ */
 class image final {
   public:
+    /**
+     * @brief Construct a new image object
+     *
+     * @param data head pointer of image
+     * @param width width of image
+     * @param height height of image
+     * @param channels channels of image
+     */
     image(
-        std::byte*          data,
-        const std::uint32_t width,
-        const std::uint32_t height,
-        const std::uint32_t channels
-    ) noexcept
-        : data_{data}, width_{width}, height_{height}, channels_{channels} {}
+        std::byte*         data,
+        const unsigned int width,
+        const unsigned int height,
+        const unsigned int channels
+    ) noexcept;
 
-    [[nodiscard]] auto data() noexcept -> std::byte* { return data_.get(); }
+    /**
+     * @brief get head pointer of image
+     *
+     * @return std::byte*
+     */
+    [[nodiscard]] auto data() noexcept -> std::byte*;
 
-    [[nodiscard]] auto width() const noexcept -> std::uint32_t { return width_; }
+    /**
+     * @brief get const head pointer of image
+     *
+     * @return const std::byte*
+     */
+    [[nodiscard]] auto data() const noexcept -> const std::byte*;
 
-    [[nodiscard]] auto height() const noexcept -> std::uint32_t { return height_; }
+    /**
+     * @brief get width of image
+     *
+     * @return unsigned int
+     */
+    [[nodiscard]] auto width() const noexcept -> unsigned int;
 
-    [[nodiscard]] auto channels() const noexcept -> std::uint32_t { return channels_; }
+    /**
+     * @brief get height of image
+     *
+     * @return unsigned int
+     */
+    [[nodiscard]] auto height() const noexcept -> unsigned int;
+
+    /**
+     * @brief get channels of image
+     *
+     * @return unsigned int
+     */
+    [[nodiscard]] auto channels() const noexcept -> unsigned int;
 
   private:
-    using deleter_t = decltype([](std::byte* ptr) noexcept -> void { stbi_image_free(ptr); });
+    using deleter = decltype([](std::byte* ptr) noexcept -> void { stbi_image_free(ptr); });
 
-    std::unique_ptr<std::byte, deleter_t> data_;
-    std::uint32_t                         width_;
-    std::uint32_t                         height_;
-    std::uint32_t                         channels_;
+    std::unique_ptr<std::byte, deleter> data_;
+    unsigned int                        width_;
+    unsigned int                        height_;
+    unsigned int                        channels_;
 };
 
-[[nodiscard]] inline auto create_image(const std::filesystem::path& path, const format fmt) noexcept
-    -> std::optional<image> {
-    auto  width    = 0;
-    auto  height   = 0;
-    auto  channels = 0;
-    auto* data     = stbi_load(path.c_str(), &width, &height, &channels, static_cast<int>(fmt));
-
-    if (data == nullptr) return std::nullopt;
-
-    return image{
-        reinterpret_cast<std::byte*>(data),
-        static_cast<std::uint32_t>(width),
-        static_cast<std::uint32_t>(height),
-        static_cast<std::uint32_t>(channels)
-    };
-}
+/**
+ * @brief Create a image object
+ *
+ * @param path file path of image
+ * @param fmt format of image
+ * @return std::optional<image> if file is not found or failed to malloc, it return std::nullopt
+ */
+[[nodiscard]] auto create_image(const std::filesystem::path& path, const format fmt) noexcept
+    -> std::optional<image>;
 }  // namespace sbwi
