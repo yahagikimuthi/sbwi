@@ -10,7 +10,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF) # GNU拡張を無効化（標準準拠）
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_library(sbwi STATIC src/stb_image.c)
+add_library(sbwi STATIC src/sbwi.cpp src/stb_image.c)
 
 target_include_directories(sbwi PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
@@ -51,9 +51,7 @@ if(PROJECT_IS_TOP_LEVEL)
         $<$<CONFIG:Debug>:-fsanitize=address,undefined,float-divide-by-zero,float-cast-overflow>
     )
 
-    file(GLOB_RECURSE MAIN_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
-
-    target_sources(main.exe PRIVATE ${MAIN_SOURCES})
+    target_sources(main.exe PRIVATE src/main.cpp)
     target_link_libraries(main.exe PRIVATE
         sbwi
     )
